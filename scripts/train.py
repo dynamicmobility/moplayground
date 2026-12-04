@@ -9,7 +9,7 @@ import traceback
 import numpy as np
 from pathlib import Path
 from scipy.stats import qmc
-from scripts import comparison_videos, morlax_fronts
+from scripts import draw_frontier, rollout
 
 ENTITY  = 'njanwani-gatech'
 PROJECT = 'MO-Playground-2'
@@ -89,26 +89,29 @@ def main(config_path):
         overwrite               = cfg.name == 'test'
     )
     if run is not None:
-        (cfg.run_dir / morlax_fronts.RUN_PATH_FILE).write_text(run.path)
+        (cfg.run_dir / draw_frontier.RUN_PATH_FILE).write_text(run.path)
 
-    if cfg.algorithm == 'morlax':
+    if cfg.algorithm in ('morlax', 'amor'):
         try:
-            morlax_fronts.main(config_path=cfg.run_dir / 'config.yaml', run=run)
+            draw_frontier.main(config_path=cfg.run_dir / 'config.yaml', run=run)
         except Exception:
             print('Pareto front evaluation failed; training output is saved.')
             traceback.print_exc()
 
     n_obj     = cfg.num_objectives
-    tradeoffs = list(np.eye(n_obj)) + list(sobol_tradeoffs(n_obj, m=2))
+    tradeoffs = [None] if cfg.algorithm == 'ppo' else list(np.eye(n_obj)) + list(sobol_tradeoffs(n_obj, m=2))
     video_dir = Path('output/videos') / cfg.name
     video_dir.mkdir(parents=True, exist_ok=True)
     try:
-        comparison_videos.main(
-            config_path = cfg.run_dir / 'config.yaml',
-            out_dir     = video_dir,
-            tradeoffs   = tradeoffs,
-            run         = run,
-        )
+        for tradeoff in tradeoffs:
+            rollout.main(
+                config_path = cfg.run_dir / 'config.yaml',
+                tradeoff    = tradeoff,
+                T           = 10.0,
+                out_dir     = video_dir,
+                name        = 'ppo' if tradeoff is None else '-'.join(f'{w:g}' for w in tradeoff),
+                run         = run,
+            )
     except Exception:
         print('Rollout failed; training output is saved.')
         traceback.print_exc()

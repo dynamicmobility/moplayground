@@ -1,4 +1,4 @@
-<mujoco model="go2"> #TODO: add body collisions between limbs
+<mujoco model="go2">
   <compiler angle="radian" meshdir="assets" autolimits="true"/>
 
   <option cone="pyramidal" impratio="100" iterations="1" ls_iterations="5">

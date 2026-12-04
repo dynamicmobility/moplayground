@@ -17,7 +17,21 @@ python -m scripts.rollout config/mocheetah.yaml --inference_fn random
 ```
 
 The video and plot are written to `output/videos/<env>-rollout.mp4` and
-`output/videos/<env>-reward.pdf`.
+`output/videos/<env>-rollout-reward.pdf`.
+
+## Calling it from Python
+
+`main` rolls out one tradeoff per call. Three keyword arguments, not exposed on the
+command line, let other scripts call it in a loop without overwriting earlier output:
+
+| Argument | Default | Meaning |
+| --- | --- | --- |
+| `out_dir` | `output/videos` | Directory for the video and reward plot |
+| `name` | `rollout` | File stem: the files are `<env>-<name>.mp4` and `<env>-<name>-reward.pdf` |
+| `run` | `None` | A W&B run; when given, the video is logged as `rollout/<name>` |
+
+`scripts/train.py` uses these to roll out several tradeoffs after training (see
+[Training a policy](training.md#6-evaluate-and-roll-out)).
 
 ## Command-line options
 
@@ -65,8 +79,10 @@ config does not need a run directory.
 
 The rollout uses the backend named in the config. `backend: np` steps MuJoCo's C
 bindings directly, which is fast for a single environment and allows breakpoints and
-prints inside `reset` and `step`. JAX is pinned to the CPU (`JAX_PLATFORMS=cpu`),
-since only the small policy network is evaluated with JAX.
+prints inside `reset` and `step`. From the command line, JAX is pinned to the CPU
+(`jax_platforms='cpu'`), since only the small policy network is evaluated with JAX.
+When another script imports `rollout` and calls `main`, JAX keeps that script's
+backend.
 
 ## Varying the tradeoff at runtime
 
