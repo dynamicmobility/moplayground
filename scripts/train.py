@@ -1,8 +1,24 @@
+import os
+os.environ["MUJOCO_GL"] = "egl"
 import matplotlib
 matplotlib.use('Agg')
 import moplayground as mop
 import minimal_mjx as mm
 import argparse
+import traceback
+import numpy as np
+from pathlib import Path
+from scipy.stats import qmc
+from scripts import draw_frontier, rollout
+
+ENTITY  = 'njanwani-gatech'
+PROJECT = 'MO-Playground-2'
+
+def sobol_tradeoffs(n_obj, m, seed=0):
+    """2**m scrambled Sobol tradeoffs, spread evenly on the simplex (sort-and-diff)."""
+    u = np.sort(qmc.Sobol(d=n_obj - 1, scramble=True, seed=seed).random_base2(m), axis=1)
+    edges = np.hstack([np.zeros((len(u), 1)), u, np.ones((len(u), 1))])
+    return np.diff(edges, axis=1)
 
 def get_handle_params(cfg: mop.MOConfig):
     match cfg.algorithm:
@@ -52,11 +68,11 @@ def main(config_path):
 
     run = mm.initialize_wandb(
         name    = str(cfg.run_dir).replace('/', ''),
-        entity  = 'njanwani-gatech',
-        project = 'MO-Playground-2',
+        entity  = ENTITY,
+        project = PROJECT,
         config  = cfg.cfg.to_dict()
     )
-    
+
     handle_params, train_fn_params, network_factory_params = get_handle_params(cfg)
     progress = get_progress(cfg)
 
@@ -72,7 +88,33 @@ def main(config_path):
         resume                  = False,
         overwrite               = cfg.name == 'test'
     )
+    if run is not None:
+        (cfg.run_dir / draw_frontier.RUN_PATH_FILE).write_text(run.path)
 
+    if cfg.algorithm in ('morlax', 'amor'):
+        try:
+            draw_frontier.main(config_path=cfg.run_dir / 'config.yaml', run=run)
+        except Exception:
+            print('Pareto front evaluation failed; training output is saved.')
+            traceback.print_exc()
+
+    n_obj     = cfg.num_objectives
+    tradeoffs = [None] if cfg.algorithm == 'ppo' else list(np.eye(n_obj)) + list(sobol_tradeoffs(n_obj, m=2))
+    video_dir = Path('output/videos') / cfg.name
+    video_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        for tradeoff in tradeoffs:
+            rollout.main(
+                config_path = cfg.run_dir / 'config.yaml',
+                tradeoff    = tradeoff,
+                T           = 10.0,
+                out_dir     = video_dir,
+                name        = 'ppo' if tradeoff is None else '-'.join(f'{w:g}' for w in tradeoff),
+                run         = run,
+            )
+    except Exception:
+        print('Rollout failed; training output is saved.')
+        traceback.print_exc()
 
 if __name__ == '__main__':
     # Parse CLI arguments

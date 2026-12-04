@@ -1,9 +1,9 @@
 import os
 os.environ["MUJOCO_GL"] = "egl" # (comment out if not on Ubuntu SSH)
-os.environ['JAX_PLATFORMS']='cpu'
 import argparse
 import jax
 import numpy as np
+import wandb
 import moplayground as mop
 import minimal_mjx as mm
 from pathlib import Path
@@ -36,8 +36,15 @@ def main(
     tradeoff         : list = None,
     T                : float = 5.0,
     camera           : str = 'track',
-    seed             : int = None
+    seed             : int = None,
+    out_dir          : Path = Path('output/videos'),
+    name             : str = 'rollout',
+    run              : wandb.Run | None = None
 ):
+    """Roll out one tradeoff and save ``<out_dir>/<env>-<name>.mp4`` plus a reward plot.
+
+    The video is also logged to ``run`` as ``rollout/<name>`` when a run is given.
+    """
     if seed is not None:
         np.random.seed(seed)
 
@@ -45,7 +52,7 @@ def main(
     cfg    = mop.MOConfig(config_path)
     kwargs = {} if cfg.env_name != 'NaviGait' else {
         'manual_speed'    : [0.12, 0.0, 0.0],
-        'track_yaw'       : False,
+        'track_yaw'       : False,  
         'idealistic'      : True
     }
     env, env_params = mop.create_environment(
@@ -76,23 +83,23 @@ def main(
         env          = env,
         n_steps      = int(T / env.dt),
         camera       = camera,
-        width        = 640,
-        height       = 480
+        width        = 1280,
+        height       = 720
     )
 
     # Save video and metrics
-    mm.save_video(
-        frames,
-        env.dt,
-        Path(f'output/videos/{cfg.env_name}-rollout.mp4')
-    )
+    video_path = Path(out_dir) / f'{cfg.env_name}-{name}.mp4'
+    mm.save_video(frames, env.dt, video_path)
+    if run is not None:
+        run.log({f'rollout/{name}': wandb.Video(str(video_path), caption=name, format='mp4')})
     mm.save_metrics(
         reward_plotter,
-        Path(f'output/videos/{cfg.env_name}-reward.pdf')
+        Path(out_dir) / f'{cfg.env_name}-{name}-reward.pdf'
     )
 
 
 if __name__ == '__main__':
+    jax.config.update('jax_platforms', 'cpu')
     parser = argparse.ArgumentParser(description='Roll out a policy and save a video and reward plot.')
     parser.add_argument("config_path", type=str, help="YAML config of the run to roll out")
     parser.add_argument('--inference_fn', default='policy', choices=['policy', 'zero', 'random'],

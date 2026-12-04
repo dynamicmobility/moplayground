@@ -58,8 +58,8 @@ cfg.save(cfg.run_dir / 'config.yaml', warn_github_changes=False)
 
 run = mm.initialize_wandb(
     name    = str(cfg.run_dir).replace('/', ''),
-    entity  = 'njanwani-gatech',
-    project = 'MO-Playground-2',
+    entity  = ENTITY,
+    project = PROJECT,
     config  = cfg.cfg.to_dict()
 )
 ```
@@ -69,8 +69,8 @@ The run directory is `save_dir/name`. The saved `config.yaml` is the one to pass
 commit as `git_hash`.
 
 !!! note "Weights & Biases"
-    The W&B entity and project are set in `train.py`; change them to your own before
-    training. To train without logging, set `WANDB_MODE=disabled` in the environment.
+    The W&B entity and project are the `ENTITY` and `PROJECT` constants at the top of
+    `train.py`; change them to your own before training. To train without logging, set `WANDB_MODE=disabled` in the environment.
 
 ### 4. Select the algorithm
 
@@ -141,6 +141,51 @@ one to each parallel environment. The `sampling_params` control this:
 | `k` | Number of distinct tradeoffs per iteration for the `sparse` modes. `num_envs` must be divisible by it. |
 | `warmup_frac` | Fraction of the evaluation epochs trained with uniform weights before sampling begins |
 
+### 6. Evaluate and roll out
+
+```python
+if run is not None:
+    (cfg.run_dir / draw_frontier.RUN_PATH_FILE).write_text(run.path)
+
+if cfg.algorithm in ('morlax', 'amor'):
+    try:
+        draw_frontier.main(config_path=cfg.run_dir / 'config.yaml', run=run)
+    except Exception:
+        ...
+
+n_obj     = cfg.num_objectives
+tradeoffs = [None] if cfg.algorithm == 'ppo' else list(np.eye(n_obj)) + list(sobol_tradeoffs(n_obj, m=2))
+video_dir = Path('output/videos') / cfg.name
+video_dir.mkdir(parents=True, exist_ok=True)
+try:
+    for tradeoff in tradeoffs:
+        rollout.main(
+            config_path = cfg.run_dir / 'config.yaml',
+            tradeoff    = tradeoff,
+            T           = 10.0,
+            out_dir     = video_dir,
+            name        = 'ppo' if tradeoff is None else '-'.join(f'{w:g}' for w in tradeoff),
+            run         = run,
+        )
+except Exception:
+    ...
+```
+
+After training, the script writes the W&B run path to `wandb_run_path.txt` in the run
+directory, so `scripts/draw_frontier.py` can log to the same run later.
+
+For `morlax` and `amor`, `draw_frontier.main` rolls out the final checkpoint over 1024
+tradeoffs, saves the front to `output/plots/`, and logs an interactive Plotly front plus
+its hypervolume and sparsity to W&B.
+
+Then `rollout.main` records a 10-second video for each tradeoff: one one-hot tradeoff
+per objective, plus 4 tradeoffs from a scrambled Sobol sequence spread over the simplex
+(`sobol_tradeoffs`). A `ppo` run gets one video. The videos go to
+`output/videos/<name>/` and to W&B as `rollout/<tradeoff>`.
+
+If either step fails, the script prints the error and exits normally; the checkpoints
+are already saved.
+
 ## Running in tmux
 
 `scripts/train.sh` opens a detached `tmux` session named `MOPLAYGROUND`, activates the
@@ -158,6 +203,7 @@ bash scripts/train.sh config/mocheetah.yaml
 ├── progress.csv         # one row per evaluation: time, step, hypervolume, sparsity
 ├── progress.svg         # sequence of evaluation fronts (two objectives only)
 ├── wandb_run_id.txt     # the W&B run this directory belongs to
+├── wandb_run_path.txt   # entity/project/run_id, read by draw_frontier.py
 ├── 000000000000/        # one checkpoint per evaluation, named by environment step
 ├── 000003573760/
 ├── ...

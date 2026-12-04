@@ -51,6 +51,8 @@ _EXPORTS = {
     'BipedalBase': 'moplayground.envs.locomotion.generic.bipedal',
     'NaviGait': 'moplayground.envs.locomotion.generic.navigait',
     'Bruce': 'moplayground.envs.locomotion.bruce.navigait',
+    'MOGo2': 'moplayground.envs.locomotion.go2.env',
+    'MOG1': 'moplayground.envs.locomotion.g1.env',
     # the Bruce constants/kinematics module, surfaced whole (it is a big flat
     # namespace of MuJoCo ids and conversions, not a handful of symbols)
     'bruce_interface': ('moplayground.envs.locomotion.bruce.interface_westwood', None),
@@ -129,6 +131,7 @@ _EXPORTS = {
     'MOTrainingPlottingInfo': 'moplayground.utils.plotting',
     'MOProgress': 'moplayground.utils.plotting',
     'plot_pareto': 'moplayground.utils.plotting',
+    'plot_pareto_plotly': 'moplayground.utils.plotting',
     'plot_sequential_paretos': 'moplayground.utils.plotting',
     'plot_sequential_hypervolume': 'moplayground.utils.plotting',
     'default_coloring': 'moplayground.utils.plotting',
@@ -297,6 +300,7 @@ if TYPE_CHECKING:  # static analysers / IDE completion
         MOTrainingPlottingInfo as MOTrainingPlottingInfo,
         default_coloring as default_coloring,
         plot_pareto as plot_pareto,
+        plot_pareto_plotly as plot_pareto_plotly,
         plot_sequential_hypervolume as plot_sequential_hypervolume,
         plot_sequential_paretos as plot_sequential_paretos,
     )
