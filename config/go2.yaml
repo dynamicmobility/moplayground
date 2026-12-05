@@ -22,7 +22,7 @@ env_config:
   noise_scale: 1.0
   reward:
     sigmas:
-      run:     0.3
+      run:     1.2
       heading: 0.3
     weights:
       run:        3.0

@@ -22,9 +22,12 @@ objectives, and
 [`get_reward_and_metrics`][moplayground.envs.generic.mobase.MultiObjectiveBase.get_reward_and_metrics]
 builds the reward vector:
 
-```text
-reward[i] = Σ_{k ∈ objectives[i]} weights[k] · r[k]  +  Σ_{k ∈ shared_objectives} weights[k] · r[k]
-```
+$$
+r_i = \sum_{k \in \mathcal{O}_i} w_k r_k + \sum_{k \in \mathcal{S}} w_k r_k
+$$
+
+where $r_k$ is term $k$, $w_k$ its entry in `reward.weights`, $\mathcal{O}_i$ the terms
+in `objectives[i]`, and $\mathcal{S}$ the `shared_objectives`.
 
 The reward vector has one entry per objective, and
 each weighted term is also logged in `metrics`. The environment never decides what
