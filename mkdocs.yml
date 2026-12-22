@@ -20,6 +20,10 @@ nav:
       - The config file: documentation/guides/configuration.md
       - Writing an environment: documentation/guides/environment.md
       - Writing an algorithm: documentation/guides/algorithm.md
+  - Environments:
+      - documentation/environments/index.md
+      - Unitree Go2: documentation/environments/go2.md
+      - Unitree G1: documentation/environments/g1.md
   - API reference:
       - documentation/api/index.md
       - moplayground.envs: documentation/api/envs.md
@@ -92,6 +96,8 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
@@ -102,3 +108,7 @@ markdown_extensions:
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
+
+extra_javascript:
+  - documentation/javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

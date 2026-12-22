@@ -26,9 +26,10 @@ IMU_SITE_ID    = _interface_model.site(IMU_SITE).id
 
 NDOF = 12
 
+# Indices that reorder qpos/qvel joints (FL, FR, RL, RR) into actuator order (FR, FL, RR, RL).
+ACTUATOR_ORDER = _interface_model.jnt_dofadr[_interface_model.actuator_trnid[:, 0]] - 6
+
 # Feet in body order (FL, FR, RL, RR).
-# NOTE: qpos/qvel joints go FL, FR, RL, RR, but actuators (ctrl) go FR, FL, RR, RL.
-# TODO: add a joint <-> actuator order mapping once the env needs it.
 FEET = ['FL', 'FR', 'RL', 'RR']
 FEET_GEOMS = FEET
 FEET_SITES = [f'{foot}_foot' for foot in FEET]

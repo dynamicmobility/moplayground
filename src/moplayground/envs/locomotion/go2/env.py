@@ -7,7 +7,8 @@ order (FR, FL, RR, RL).
 The policy only sees signals the real robot can measure. Each control step,
 gyro, accelerometer, joint angles (relative to the default pose), joint
 velocities and body-frame gravity are read with zero-mean uniform noise and
-stacked with the last action into one frame (see ``_make_frame``). The policy
+stacked with the last action into one frame (see ``_make_frame``). Joint
+readings are in actuator order, like the action. The policy
 observation is the last ``history_length`` frames, newest first. The
 privileged observation used by the critic appends clean, sim-only quantities
 and the per-foot gait state to it (see ``_get_obs``).
@@ -179,8 +180,9 @@ class MOGo2(MultiObjectiveBase):
         Returns:
             Tuple ``(rng, sensors)``: the advanced key and a dict of noisy
             readings with keys ``gyro`` (3), ``accel`` (3),
-            ``joint_angles`` (12, offset from the default pose, qpos
-            order), ``joint_vel`` (12) and ``gravity`` (3, body frame).
+            ``joint_angles`` (12, offset from the default pose),
+            ``joint_vel`` (12) and ``gravity`` (3, body frame). Joints are
+            in actuator order (FR, FL, RR, RL), the same as the action.
         """
         scale = self.params.noise_scale
         rng, noisy_gyro = self.noisy(
@@ -195,12 +197,12 @@ class MOGo2(MultiObjectiveBase):
         )
         rng, noisy_joint_angles = self.noisy(
             rng,
-            value = data.qpos[7:] - self._default_jt,
+            value = data.qpos[7:][go2.ACTUATOR_ORDER] - self._default_jt,
             lim   = scale * go2.JOINT_ANGLE_NOISE,
         )
         rng, noisy_joint_vel = self.noisy(
             rng,
-            value = data.qvel[6:],
+            value = data.qvel[6:][go2.ACTUATOR_ORDER],
             lim   = scale * go2.JOINT_VEL_NOISE,
         )
         rng, noisy_gravity = self.noisy(

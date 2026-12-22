@@ -34,6 +34,10 @@ your own; see [Writing an environment](../guides/environment.md).
 
 ::: moplayground.envs.locomotion.control.bezier
 
+## Unitree Go2
+
+::: moplayground.envs.locomotion.go2.env
+
 ## Unitree G1 (work in progress)
 
 ::: moplayground.envs.locomotion.g1.env

@@ -1,5 +1,4 @@
-"""Unitree Go2 Interface"""
-# TODO: rename the docstring to "Unitree G1 Interface" once the port is done.
+"""Unitree G1 Interface"""
 # This file is a copy of go2/interface.py. Each "TODO (G1 port)" below marks a
 # value or helper that is still the Go2 version.
 

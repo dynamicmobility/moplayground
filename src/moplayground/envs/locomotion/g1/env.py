@@ -133,7 +133,7 @@ class MOG1(MultiObjectiveBase):
         info = {
             'last_act':         self._np.zeros(self.action_size),
             'second_last_act':  self._np.zeros(self.action_size),
-            'vx':               g1.get_base_global_linvel(self.mj_model, data)[0],
+            'vx':               g1.get_base_local_linvel(self.mj_model, data)[0],
             'rng': sensor_key,
             'obs_history': self._np.tile(frame, (self.params.history_length, 1)),
             'feet_air_time':  self._np.zeros(n_feet),
@@ -276,7 +276,7 @@ class MOG1(MultiObjectiveBase):
         data = self._step_fn(state.data, motor_targets)
 
         state.info["rng"], sensors = self.get_sensor_values(state.info["rng"], data)
-        state.info['vx'] = g1.get_base_global_linvel(self.mj_model, data)[0]
+        state.info['vx'] = g1.get_base_local_linvel(self.mj_model, data)[0]
 
         contact = g1.get_feet_contact(self._np, data)
         foot_dist = g1.get_foot_dist(self._np, self.mj_model, data)
@@ -542,7 +542,7 @@ class MOG1(MultiObjectiveBase):
         return self._np.array(done)
 
     def reward_run(self, info):
-        """Gaussian tracking of ``ideal_base_vel`` (world-frame vx)."""
+        """Gaussian tracking of ``ideal_base_vel`` (body-frame vx)."""
         err = info['vx'] - self.params.ideal_base_vel
         return self._np.exp(-err**2 / (2 * self.params.reward.sigmas.run**2))
 

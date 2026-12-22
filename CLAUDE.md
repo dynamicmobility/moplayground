@@ -99,6 +99,7 @@ mkdocs build --strict                        # what CI (.github/workflows/docs.y
 ## Editing notes
 
 - `docs/documentation/api/*.md` only hold `::: moplayground.<module>` directives; the reference itself comes from Google-style docstrings in `src/moplayground/`. A new module needs a `:::` line on its subpackage's page. `docs/documentation/examples/` quotes excerpts of `scripts/train.py` and `scripts/rollout.py`; update them when those scripts change.
+- `docs/documentation/environments/{go2,g1}.md` describe the Go2 and G1 envs in Gymnasium style (action/observation spaces, reward terms, start state, termination, `env_config` keys). Update the matching page whenever `reward_function` terms, `_get_obs` / `_make_frame`, `step` / `reset` / `fall_termination`, the env's config keys, or its `interface.py` (sensors, noise constants, default pose, feet, model XML) change. Reward weights and objectives are deliberately not listed there.
 - `ral/` scripts are run-as-script utilities; expect `if __name__ == "__main__":` entry points and CLI args, not importable APIs.
 - The academic landing page (`docs/index.html`) is a Bulma-based template that MkDocs copies through untouched; its "Documentation" button links to `documentation/`.
 - When commands or APIs documented in `docs/` drift from the actual code in `src/moplayground/` or `scripts/`, the code is authoritative — update the docs to match.
