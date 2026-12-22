@@ -1,0 +1,2120 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Massively parallelized multi-objective reinforcement learning for robotics.">
+      
+      
+      
+        <link rel="canonical" href="https://dynamicmobility.github.io/moplayground/documentation/environments/g1/">
+      
+      
+        <link rel="prev" href="../go2/">
+      
+      
+        <link rel="next" href="../../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Unitree G1 - MO-Playground</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unitree-g1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="MO-Playground" class="md-header__button md-logo" aria-label="MO-Playground" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MO-Playground
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unitree G1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dynamicmobility/moplayground" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dynamicmobility/moplayground
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="MO-Playground" class="md-nav__button md-logo" aria-label="MO-Playground" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MO-Playground
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dynamicmobility/moplayground" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dynamicmobility/moplayground
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training a policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/rollout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rolling out a policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The config file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing an environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing an algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Environments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../go2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unitree Go2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unitree G1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unitree G1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action Space
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observation-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation Space
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Observation Space">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#state-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        state (policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privileged_state-critic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privileged_state (critic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rewards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rewards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rewards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reward-vector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reward vector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#episode-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Episode End
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Episode End">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Termination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#truncation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truncation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/envs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moplayground.envs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moplayground.learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/moppo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moplayground.moppo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moplayground.eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    moplayground.utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action Space
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observation-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation Space
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Observation Space">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#state-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        state (policy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privileged_state-critic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        privileged_state (critic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rewards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rewards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rewards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reward-vector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reward vector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#episode-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Episode End
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Episode End">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Termination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#truncation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truncation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dynamicmobility/moplayground/edit/main/docs/documentation/environments/g1.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="unitree-g1">Unitree G1<a class="headerlink" href="#unitree-g1" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td><a class="autorefs autorefs-internal" title="            MOG1" href="../../api/envs/#moplayground.envs.locomotion.g1.env.MOG1"><code>MOG1</code></a> (<code>env: MOG1</code>)</td>
+</tr>
+<tr>
+<td>Config</td>
+<td><a href="https://github.com/dynamicmobility/moplayground/blob/main/config/g1.yaml"><code>config/g1.yaml</code></a></td>
+</tr>
+<tr>
+<td>Action space</td>
+<td><code>Box(-1, 1, (29,), float32)</code></td>
+</tr>
+<tr>
+<td>Observation space</td>
+<td><code>Dict(state: Box(-inf, inf, (480,)), privileged_state: Box(-inf, inf, (506,)))</code></td>
+</tr>
+<tr>
+<td>Reward space</td>
+<td><code>Box(-inf, inf, (n_objectives,))</code></td>
+</tr>
+<tr>
+<td>Control rate</td>
+<td><code>1 / ctrl_dt</code> (50 Hz in <a href="https://github.com/dynamicmobility/moplayground/blob/main/config/g1.yaml"><code>config/g1.yaml</code></a>)</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><a href="https://github.com/dynamicmobility/moplayground/blob/main/src/moplayground/envs/locomotion/g1/model/scene_mjx.xml"><code>src/moplayground/envs/locomotion/g1/model/scene_mjx.xml</code></a> (MuJoCo Menagerie, MJX variant)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
+<p>The Unitree G1 is a 29-DoF humanoid: six joints per leg, three at the waist and seven
+per arm. It walks on flat ground under joint position control. The <code>run</code> term asks it
+to track a target forward speed, and the <code>heading</code> term asks it to track a target yaw
+rate.</p>
+<p>"Base" on this page means the pelvis IMU site.</p>
+<h2 id="action-space">Action Space<a class="headerlink" href="#action-space" title="Permanent link">&para;</a></h2>
+<p>The action is a joint position offset from the default pose. Each control step, the
+motor target is</p>
+<div class="arithmatex">\[
+q^{\text{target}} = \bar{q} + s \, a_t
+\]</div>
+<p>where <span class="arithmatex">\(s\)</span> is <code>action_scale</code>. Each position actuator tracks the target with gain <code>kp</code>
+and damping <code>kv = 2</code>. Targets are clamped to each actuator's <code>ctrlrange</code> in
+<a href="https://github.com/dynamicmobility/moplayground/blob/main/src/moplayground/envs/locomotion/g1/model/g1_mjx.xml"><code>g1_mjx.xml</code></a>,
+which is the joint range.</p>
+<p>Actions are in joint (qpos) order, which is also the G1's motor order. Joint angles
+and velocities in the observation use the same order.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Joint</th>
+<th>Default (rad)</th>
+<th>Joint range (rad)</th>
+<th><code>kp</code></th>
+<th>Torque limit (N·m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>left_hip_pitch_joint</code></td>
+<td>-0.1</td>
+<td>[-2.5307, 2.8798]</td>
+<td>75</td>
+<td>88</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>left_hip_roll_joint</code></td>
+<td>0.0</td>
+<td>[-0.5236, 2.9671]</td>
+<td>75</td>
+<td>139</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>left_hip_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-2.7576, 2.7576]</td>
+<td>75</td>
+<td>88</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>left_knee_joint</code></td>
+<td>0.3</td>
+<td>[-0.0873, 2.8798]</td>
+<td>75</td>
+<td>139</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>left_ankle_pitch_joint</code></td>
+<td>-0.2</td>
+<td>[-0.8727, 0.5236]</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>left_ankle_roll_joint</code></td>
+<td>0.0</td>
+<td>[-0.2618, 0.2618]</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>right_hip_pitch_joint</code></td>
+<td>-0.1</td>
+<td>[-2.5307, 2.8798]</td>
+<td>75</td>
+<td>88</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>right_hip_roll_joint</code></td>
+<td>0.0</td>
+<td>[-2.9671, 0.5236]</td>
+<td>75</td>
+<td>139</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>right_hip_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-2.7576, 2.7576]</td>
+<td>75</td>
+<td>88</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>right_knee_joint</code></td>
+<td>0.3</td>
+<td>[-0.0873, 2.8798]</td>
+<td>75</td>
+<td>139</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>right_ankle_pitch_joint</code></td>
+<td>-0.2</td>
+<td>[-0.8727, 0.5236]</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>right_ankle_roll_joint</code></td>
+<td>0.0</td>
+<td>[-0.2618, 0.2618]</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>waist_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-2.618, 2.618]</td>
+<td>75</td>
+<td>88</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>waist_roll_joint</code></td>
+<td>0.0</td>
+<td>[-0.52, 0.52]</td>
+<td>75</td>
+<td>50</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>waist_pitch_joint</code></td>
+<td>0.0</td>
+<td>[-0.52, 0.52]</td>
+<td>75</td>
+<td>50</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>left_shoulder_pitch_joint</code></td>
+<td>0.2</td>
+<td>[-3.0892, 2.6704]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>left_shoulder_roll_joint</code></td>
+<td>0.2</td>
+<td>[-1.5882, 2.2515]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>left_shoulder_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-2.618, 2.618]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>left_elbow_joint</code></td>
+<td>1.28</td>
+<td>[-1.0472, 2.0944]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>left_wrist_roll_joint</code></td>
+<td>0.0</td>
+<td>[-1.9722, 1.9722]</td>
+<td>20</td>
+<td>25</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>left_wrist_pitch_joint</code></td>
+<td>0.0</td>
+<td>[-1.6144, 1.6144]</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>left_wrist_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-1.6144, 1.6144]</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>right_shoulder_pitch_joint</code></td>
+<td>0.2</td>
+<td>[-3.0892, 2.6704]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>right_shoulder_roll_joint</code></td>
+<td>-0.2</td>
+<td>[-2.2515, 1.5882]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>right_shoulder_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-2.618, 2.618]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>right_elbow_joint</code></td>
+<td>1.28</td>
+<td>[-1.0472, 2.0944]</td>
+<td>75</td>
+<td>25</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>right_wrist_roll_joint</code></td>
+<td>0.0</td>
+<td>[-1.9722, 1.9722]</td>
+<td>20</td>
+<td>25</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>right_wrist_pitch_joint</code></td>
+<td>0.0</td>
+<td>[-1.6144, 1.6144]</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>right_wrist_yaw_joint</code></td>
+<td>0.0</td>
+<td>[-1.6144, 1.6144]</td>
+<td>20</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="observation-space">Observation Space<a class="headerlink" href="#observation-space" title="Permanent link">&para;</a></h2>
+<h3 id="state-policy"><code>state</code> (policy)<a class="headerlink" href="#state-policy" title="Permanent link">&para;</a></h3>
+<p>Each control step the environment builds one 96-element <strong>frame</strong> from the rows below,
+in order. <code>state</code> is the last <code>history_length</code> frames, newest first, flattened: frame
+<code>k</code> (0 = current) occupies indices <code>[96k, 96k + 96)</code>. With <code>history_length: 5</code>,
+<code>state</code> has 480 elements.</p>
+<p>Noise is zero-mean uniform on <code>[-h, h]</code>, where <code>h</code> is the half-width below times
+<code>noise_scale</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Size</th>
+<th>Frame / unit</th>
+<th>Noise half-width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gyroscope</td>
+<td>3</td>
+<td>pelvis IMU frame, rad/s</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Accelerometer</td>
+<td>3</td>
+<td>pelvis IMU frame, m/s²</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Joint angles minus default pose</td>
+<td>29</td>
+<td>joint order, rad</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>Joint velocities</td>
+<td>29</td>
+<td>joint order, rad/s</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Gravity direction</td>
+<td>3</td>
+<td>pelvis IMU frame, unit vector</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>Previous action</td>
+<td>29</td>
+<td>joint order</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privileged_state-critic"><code>privileged_state</code> (critic)<a class="headerlink" href="#privileged_state-critic" title="Permanent link">&para;</a></h3>
+<p><code>state</code> followed by the clean, sim-only quantities below, in order. Feet are in order
+left, right.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Size</th>
+<th>Frame / unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>96 · history_length</code></td>
+<td>as above</td>
+</tr>
+<tr>
+<td>Gyroscope (no noise)</td>
+<td>3</td>
+<td>pelvis IMU frame, rad/s</td>
+</tr>
+<tr>
+<td>Base linear velocity</td>
+<td>3</td>
+<td>pelvis IMU frame, m/s</td>
+</tr>
+<tr>
+<td>Foot linear velocities</td>
+<td>2 × 3</td>
+<td>pelvis IMU frame, m/s</td>
+</tr>
+<tr>
+<td>Base position minus foot position</td>
+<td>2 × 3</td>
+<td>pelvis IMU frame, m</td>
+</tr>
+<tr>
+<td>Foot air time</td>
+<td>2</td>
+<td>s</td>
+</tr>
+<tr>
+<td>Foot stance time</td>
+<td>2</td>
+<td>s</td>
+</tr>
+<tr>
+<td>Minimum base-to-foot distance during the current swing</td>
+<td>2</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Foot contact on the previous step</td>
+<td>2</td>
+<td>0 / 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rewards">Rewards<a class="headerlink" href="#rewards" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            reward_function" href="../../api/envs/#moplayground.envs.locomotion.g1.env.MOG1.reward_function"><code>reward_function</code></a> returns
+the unweighted terms below. Every term except <code>feet_air_time</code> is non-negative. The
+weights, and how terms are grouped into objectives, are set under <code>env_config.reward</code>
+in <a href="https://github.com/dynamicmobility/moplayground/blob/main/config/g1.yaml"><code>config/g1.yaml</code></a> (see <a href="../../guides/configuration/">The config file</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Description</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>Walk forward at <code>ideal_base_vel</code>.</td>
+<td>reward</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td>Turn at <code>ideal_yaw_rate</code>.</td>
+<td>reward</td>
+</tr>
+<tr>
+<td><code>alive</code></td>
+<td>Constant bonus for every step the episode lasts.</td>
+<td>reward</td>
+</tr>
+<tr>
+<td><code>feet_air_time</code></td>
+<td>Take full steps: swings shorter than <code>min_air_time</code> lose reward.</td>
+<td>reward</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Avoid ending the episode early.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>energy</code></td>
+<td>Use little mechanical power.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>torque</code></td>
+<td>Use small motor torques.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>softness</code></td>
+<td>Land softly, without spikes in vertical ground force.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>vel_rate</code></td>
+<td>Change actions smoothly from step to step.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>accel_rate</code></td>
+<td>Avoid jerky changes in action.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>lin_vel_z</code></td>
+<td>Keep the base from bouncing up and down.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>ang_vel_xy</code></td>
+<td>Keep the base from rolling and pitching.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>Keep the torso upright.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>feet_slip</code></td>
+<td>Keep planted feet from sliding.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>feet_clearance</code></td>
+<td>Lift swinging feet toward the body by <code>swing_retraction</code>.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>feet_height</code></td>
+<td>Reach full foot lift on every swing, checked when the foot lands.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>stance_time</code></td>
+<td>Keep stepping: a foot planted longer than <code>max_stance_time</code> is penalized.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>dof_pos_limits</code></td>
+<td>Stay inside the joint range scaled by <code>soft_joint_pos_limit_factor</code>.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>contact_force</code></td>
+<td>Avoid sole forces above <code>max_contact_force</code>.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>joint_space</code></td>
+<td>Keep the joints near the default pose.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>cartesian_deviation</code></td>
+<td>Keep the torso near its starting position.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>base_height</code></td>
+<td>Keep the pelvis at its standing height.</td>
+<td>penalty</td>
+</tr>
+<tr>
+<td><code>collision</code></td>
+<td>Keep the hands off the thighs.</td>
+<td>penalty</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reward-vector">Reward vector<a class="headerlink" href="#reward-vector" title="Permanent link">&para;</a></h3>
+<p>Terms are combined into one reward per objective as described in
+<a href="../../guides/environment/">Writing an environment</a>, then
+<a class="autorefs autorefs-internal" title="            step" href="../../api/envs/#moplayground.envs.locomotion.g1.env.MOG1.step"><code>step</code></a> sets the whole vector to 0 on
+a step where the simulation blows up; unlike Go2, components are not clipped at 0.</p>
+<h2 id="initial-state">Initial State<a class="headerlink" href="#initial-state" title="Permanent link">&para;</a></h2>
+<p>Every episode starts at the same state, standing still, from the Menagerie <code>home</code>
+keyframe:</p>
+<ul>
+<li>Base at <code>(0, 0, 0.783675)</code> m with identity orientation.</li>
+<li>Joints at the default pose in the action table: knees slightly bent, elbows at
+  1.28 rad.</li>
+<li>Zero velocity, with the motor targets at the default pose.</li>
+<li>The observation history is filled with copies of the first frame, whose previous
+  action is zero.</li>
+</ul>
+<h2 id="episode-end">Episode End<a class="headerlink" href="#episode-end" title="Permanent link">&para;</a></h2>
+<h3 id="termination">Termination<a class="headerlink" href="#termination" title="Permanent link">&para;</a></h3>
+<p>The episode terminates when any of these holds:</p>
+<ol>
+<li>The pelvis is tilted 60° or more from upright.</li>
+<li>The state is non-finite (<code>qpos</code> or <code>qvel</code> contains NaN or inf). The reward is 0 and
+   the observation is held at its last value.</li>
+<li><code>termination.enabled</code> is true and the base height <code>qpos[2]</code> is below
+   <code>termination.base_height</code>.</li>
+</ol>
+<h3 id="truncation">Truncation<a class="headerlink" href="#truncation" title="Permanent link">&para;</a></h3>
+<p>Training cuts episodes after <code>learning_params.ppo_params.episode_length</code> control steps.</p>
+<h2 id="arguments">Arguments<a class="headerlink" href="#arguments" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            MOG1" href="../../api/envs/#moplayground.envs.locomotion.g1.env.MOG1"><code>MOG1</code></a> reads these keys from <code>env_config</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctrl_dt</code></td>
+<td>Control period (s)</td>
+</tr>
+<tr>
+<td><code>sim_dt</code></td>
+<td>Physics timestep (s)</td>
+</tr>
+<tr>
+<td><code>action_scale</code></td>
+<td>Scale from action to joint position offset (rad)</td>
+</tr>
+<tr>
+<td><code>history_length</code></td>
+<td>Number of frames stacked in <code>state</code></td>
+</tr>
+<tr>
+<td><code>noise_scale</code></td>
+<td>Multiplier on every sensor noise half-width; 0 disables noise</td>
+</tr>
+<tr>
+<td><code>ideal_base_vel</code></td>
+<td>Target body-frame forward speed for <code>run</code> (m/s)</td>
+</tr>
+<tr>
+<td><code>ideal_yaw_rate</code></td>
+<td>Target world-frame yaw rate for <code>heading</code> (rad/s)</td>
+</tr>
+<tr>
+<td><code>swing_retraction</code></td>
+<td>How far a swinging foot should come toward the pelvis, relative to standing (m)</td>
+</tr>
+<tr>
+<td><code>min_air_time</code></td>
+<td>Air time below which <code>feet_air_time</code> is negative (s)</td>
+</tr>
+<tr>
+<td><code>max_stance_time</code></td>
+<td>Stance time above which <code>stance_time</code> is charged (s)</td>
+</tr>
+<tr>
+<td><code>max_contact_force</code></td>
+<td>Sole force above which <code>contact_force</code> is charged (N)</td>
+</tr>
+<tr>
+<td><code>soft_joint_pos_limit_factor</code></td>
+<td>Scale on the joint range used by <code>dof_pos_limits</code></td>
+</tr>
+<tr>
+<td><code>termination.enabled</code></td>
+<td>Enable the base-height termination</td>
+</tr>
+<tr>
+<td><code>termination.base_height</code></td>
+<td>Base height below which the episode terminates (m)</td>
+</tr>
+<tr>
+<td><code>reward.sigmas.run</code>, <code>reward.sigmas.heading</code></td>
+<td>Widths of the <code>run</code> and <code>heading</code> Gaussians</td>
+</tr>
+<tr>
+<td><code>reward.weights</code></td>
+<td>Weight of each term</td>
+</tr>
+<tr>
+<td><code>reward.optimization</code></td>
+<td><code>objectives</code>, <code>shared_objectives</code>, <code>labels</code>, <code>default_scalarization</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../go2/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Unitree Go2">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Unitree Go2
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../api/" class="md-footer__link md-footer__link--next" aria-label="Next: API reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                API reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.action.edit", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
